@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Amrita 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: black;
+  color: white;
+  overflow: hidden;
+}
+
+/* INTRO */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeOut 3s ease forwards;
+  animation-delay: 2.5s;
+  z-index: 10;
+}
+
+#intro h1 {
+  font-size: 22px;
+  opacity: 0.85;
+  letter-spacing: 2px;
+}
+
+@keyframes fadeOut {
+  to {opacity: 0; visibility: hidden;}
+}
+
+/* CARD */
+.card {
+  width: 90%;
+  max-width: 460px;
+  padding: 25px;
+  margin: auto;
+  margin-top: 10vh;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(18px);
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.8);
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  from {transform: scale(0.8); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+
+.title {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+input {
+  padding: 10px;
+  width: 80%;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  color: black;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+  margin-top: 20px;
+  animation: fade 1.5s ease;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.names {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.msg {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 15px;
+  opacity: 0.9;
+}
+
+.soft {
+  margin-top: 15px;
+  font-size: 13px;
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.glow {
+  font-size: 18px;
+  margin-top: 15px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {text-shadow: 0 0 5px #fff;}
+  to {text-shadow: 0 0 25px #fff;}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1>A quiet moment for Amrita 💖</h1>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<!-- MAIN -->
+<div class="card">
+
+  <div class="title">🔐 Private Message</div>
+
+  <input id="pass" placeholder="password..." />
+  <button onclick="check()">Unlock</button>
+
+  <div id="content" class="hidden">
+
+    <div class="names">
+      For 💖 Amrita<br>
+      From 😌 Priyanshu
+    </div>
+
+    <div class="msg">
+      Happy Birthday Amrita 🎂<br><br>
+
+      I’m not here to impress you with big words…<br><br>
+
+      Just one simple thing I wanted to say:<br><br>
+
+      If life ever feels heavy,<br>
+      or days feel uncertain…<br><br>
+
+      I’ll still be there for you.<br>
+      Not loudly. Not forcefully.<br>
+      Just… consistently. 💖
+    </div>
+
+    <div class="soft">
+      No expectations. No pressure. Just care.
+    </div>
+
+    <div class="glow">You matter to me ✨</div>
+
+    <button onclick="document.getElementById('music').play()">
+      Play Music 🎵
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+function check(){
+  let p=document.getElementById("pass").value.toLowerCase();
+  if(p==="amrita&priyanshu"){
+    document.getElementById("content").style.display="block";
+  }else{
+    alert("Wrong password 😌 hint: both names together");
+  }
+}
+</script>
+
+</body>
+</html>
